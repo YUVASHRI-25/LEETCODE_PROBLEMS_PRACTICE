@@ -1,17 +1,36 @@
+
 class Solution {
     public int maxNumberOfBalloons(String text) {
-        int[] count = new int[26];
+        int b = 0, a = 0, l = 0, o = 0, n = 0;
 
-        for (char ch : text.toCharArray()) {
-            count[ch - 'a']++;
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+
+            if (ch == 'b') {
+                b++;
+            }
+            else if (ch == 'a') {
+                a++;
+            }
+            else if (ch == 'l') {
+                l++;
+            }
+            else if (ch == 'o') {
+                o++;
+            }
+            else if (ch == 'n') {
+                n++;
+            }
         }
 
-        int b = count['b' - 'a'];
-        int a = count['a' - 'a'];
-        int l = count['l' - 'a'] / 2;
-        int o = count['o' - 'a'] / 2;
-        int n = count['n' - 'a'];
+        l = l / 2;
+        o = o / 2;
 
-        return Math.min(b, Math.min(a, Math.min(l, Math.min(o, n))));
+        int min = Math.min(b, a);
+        min = Math.min(min, l);
+        min = Math.min(min, o);
+        min = Math.min(min, n);
+
+        return min;
     }
 }
