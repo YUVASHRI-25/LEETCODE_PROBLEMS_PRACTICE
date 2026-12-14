@@ -1,3 +1,4 @@
+
 class Solution {
     public int[] twoSum(int[] numbers, int target) {
 
@@ -11,14 +12,14 @@ class Solution {
             if (sum == target) {
                 return new int[]{left + 1, right + 1};
             }
-
-            if (sum < target) {
+            else if (sum < target) {
                 left++;
-            } else {
+            }
+            else {
                 right--;
             }
         }
 
-        return new int[]{-1,-1};
+        return new int[]{};
     }
 }
